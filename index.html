@@ -2557,39 +2557,43 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
   onScroll();
 })();
 </script>
-<!-- GA4 Custom Key Events Tracking -->
+<!-- GA4 Custom Key Events Tracking (Single Clean Block + Test Mode) -->
 <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    // 1. Track WhatsApp clicks
-    document.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp.com"]').forEach(function (link) {
-      link.addEventListener('click', function () {
-        if (typeof gtag === 'function') {
-          gtag('event', 'whatsapp_click', { event_category: 'engagement' });
-        }
-      });
-    });
+  document.addEventListener('click', function (e) {
+    if (typeof gtag !== 'function') return;
 
-    // 2. Track Add to Order button clicks
-    document.querySelectorAll('button, a').forEach(function (btn) {
-      const text = (btn.innerText || '').toLowerCase();
-      if (text.includes('add to order') || text.includes('add to bag') || text.includes('add to cart')) {
-        btn.addEventListener('click', function () {
-          if (typeof gtag === 'function') {
-            gtag('event', 'add_to_order', { event_category: 'ecommerce' });
-          }
-        });
-      }
-    });
+    const target = e.target.closest('a, button');
+    if (!target) return;
 
-    // 3. Track Yarn Club / Newsletter signup form submissions
-    document.querySelectorAll('form').forEach(function (form) {
-      form.addEventListener('submit', function () {
-        if (typeof gtag === 'function') {
-          gtag('event', 'signup_submit', { event_category: 'lead' });
-        }
-      });
-    });
+    const href = (target.getAttribute('href') || '').toLowerCase();
+    const text = (target.innerText || target.value || '').toLowerCase();
+
+    // 1. WhatsApp click (Test Mode: tracks in GA4 without messaging the owner)
+    if (href.includes('wa.me') || href.includes('whatsapp.com')) {
+      e.preventDefault(); // Stops WhatsApp from opening
+      gtag('event', 'whatsapp_click', { event_category: 'engagement' });
+      alert('Test Mode: WhatsApp order click tracked in GA4! (No message sent to owner.)');
+    }
+
+    // 2. Add to Order / Bag / Cart
+    if (text.includes('add to order') || text.includes('add to bag') || text.includes('add to cart')) {
+      gtag('event', 'add_to_order', { event_category: 'ecommerce' });
+    }
+
+    // 3. Signup button click (for Yarn Club forms)
+    if (text.includes('join') || text.includes('sign up') || text.includes('subscribe') || text.includes('get 10%')) {
+      gtag('event', 'signup_submit', { event_category: 'lead' });
+    }
+  });
+
+  // Also catch native form submissions
+  document.addEventListener('submit', function () {
+    if (typeof gtag === 'function') {
+      gtag('event', 'signup_submit', { event_category: 'lead' });
+    }
   });
 </script>
+</body>
+</html>
 </body>
 </html>
