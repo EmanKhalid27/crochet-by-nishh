@@ -2557,5 +2557,39 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
   onScroll();
 })();
 </script>
+<!-- GA4 Custom Key Events Tracking -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // 1. Track WhatsApp clicks
+    document.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp.com"]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', 'whatsapp_click', { event_category: 'engagement' });
+        }
+      });
+    });
+
+    // 2. Track Add to Order button clicks
+    document.querySelectorAll('button, a').forEach(function (btn) {
+      const text = (btn.innerText || '').toLowerCase();
+      if (text.includes('add to order') || text.includes('add to bag') || text.includes('add to cart')) {
+        btn.addEventListener('click', function () {
+          if (typeof gtag === 'function') {
+            gtag('event', 'add_to_order', { event_category: 'ecommerce' });
+          }
+        });
+      }
+    });
+
+    // 3. Track Yarn Club / Newsletter signup form submissions
+    document.querySelectorAll('form').forEach(function (form) {
+      form.addEventListener('submit', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', 'signup_submit', { event_category: 'lead' });
+        }
+      });
+    });
+  });
+</script>
 </body>
 </html>
