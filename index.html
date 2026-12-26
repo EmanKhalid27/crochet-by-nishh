@@ -1513,15 +1513,16 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
       <h2 class="display" id="newsletterTitle">Join the Yarn Club — <em>Get 10% Off</em></h2>
       <p class="lede">Early access to limited custom slots, winter launches, and aesthetic gifting guides.</p>
 
-      <form class="news-form" id="newsletterForm" novalidate="">
-        <label class="sr-only" for="newsletterEmail">Email address</label>
-        <input type="email" id="newsletterEmail" name="email" placeholder="your@email.com" autocomplete="email" inputmode="email" aria-describedby="newsError" required="">
-        <button class="btn btn--primary" type="submit">Claim 10% Off</button>
-         <label class="news-consent" for="newsletterConsent">
-  <input type="checkbox" id="newsletterConsent" required>
+   <form class="news-form" id="newsletterForm" novalidate="">
+  <label class="sr-only" for="newsletterEmail">Email address</label>
+  <input type="email" id="newsletterEmail" name="email" placeholder="your@email.com" autocomplete="email" inputmode="email" aria-describedby="newsError" required="">
+  <button class="btn btn--primary" type="submit">Claim 10% Off</button>
+</form>
+
+<label class="news-consent" for="newsletterConsent">
+  <input type="checkbox" id="newsletterConsent" form="newsletterForm" required>
   <span>Yes, I agree to receive emails, new drop updates, and custom order offers from Crochet by Nishh.</span>
 </label>
-      </form>
       <p class="news-error" id="newsError" role="alert"></p>
 
       <div class="news-success" id="newsSuccess" hidden="">
