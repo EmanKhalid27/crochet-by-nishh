@@ -703,6 +703,14 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
   accent-color:var(--mauve-deep);
   cursor:pointer;
 }
+  .news-form input:-webkit-autofill,
+.news-form input:-webkit-autofill:hover,
+.news-form input:-webkit-autofill:focus,
+.news-form input:-webkit-autofill:active{
+  -webkit-box-shadow:0 0 0 1000px transparent inset !important;
+  -webkit-text-fill-color:var(--espresso) !important;
+  transition:background-color 9999s ease-in-out 0s;
+}
 /* ============================================================
    FAQ
    ============================================================ */
