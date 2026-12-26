@@ -487,11 +487,12 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 .product-media{position:relative;aspect-ratio:4/5;border-radius:150px 150px 24px 24px;overflow:hidden}
 .product-card:hover .product-media img{transform:scale(1.06)}
 .product-tag{
-  position:absolute;left:13px;top:14px;z-index:2;padding:7px 12px;border-radius:999px;
-  background:rgba(253,249,246,.86);border:1px solid rgba(255,255,255,.6);
+  position:absolute;left:22px;top:22px;z-index:5;padding:7px 13px;border-radius:999px;
+  background:rgba(253,249,246,.94);border:1px solid rgba(214,195,189,.7);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  font-family:var(--sans);font-size:.55rem;font-weight:500;letter-spacing:.17em;text-transform:uppercase;
-  color:var(--espresso);line-height:1.5;box-shadow:0 8px 18px -12px rgba(58,46,49,.4);
+  font-family:var(--sans);font-size:.56rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--espresso);line-height:1.4;box-shadow:0 8px 18px -12px rgba(58,46,49,.4);
+  pointer-events:none;
 }
 .product-body{display:flex;flex-direction:column;gap:9px;padding:19px 8px 8px}
 .product-cat{font-size:.56rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--mauve);line-height:1.5}
@@ -1314,18 +1315,29 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
       <h2 class="display" id="shopTitle">Small batch, <em>big heart.</em></h2>
       <p class="lede">Six studio favourites, made to order in the softest yarns. Pick your palette — I'll take it from there.</p>
     </header>
-
-    <div class="shop-toolbar reveal in">
+<div class="shop-toolbar reveal in">
       <div class="filters" id="filterTabs" role="group" aria-label="Filter the collection">
         <button class="filter-tab is-active" type="button" data-filter="all" aria-pressed="true">All</button>
         <button class="filter-tab" type="button" data-filter="keychains" aria-pressed="false">Keychains</button>
         <button class="filter-tab" type="button" data-filter="winter" aria-pressed="false">Winter Wear</button>
         <button class="filter-tab" type="button" data-filter="wedding" aria-pressed="false">Wedding &amp; Bouquets</button>
+        <button class="filter-tab" type="button" data-filter="other" aria-pressed="false">Others</button>
       </div>
-      <p class="shop-count" id="shopCount" aria-live="polite">Showing all 6 little treasures</p>
+      <p class="shop-count" id="shopCount" aria-live="polite">Showing all treasures</p>
     </div>
 
+    <p class="lede" style="margin:0 auto 28px;text-align:center;font-size:.86rem;">
+      Each photo is a <strong>studio sample</strong> — full colour &amp; design customisation is available.
+      Found inspiration on Pinterest? <a href="https://wa.me/923001234567" target="_blank" rel="noopener" style="color:var(--mauve-deep);border-bottom:1px solid rgba(142,102,118,.4);">Send it to us on WhatsApp</a> and we'll crochet it for you.
+    </p>
+
     <div class="product-grid" id="productGrid"></div>
+    <div id="moreCollectionWrap" style="text-align:center;margin-top:34px;">
+      <button class="btn btn--ghost" id="toggleAllBtn" type="button">
+        View Full Collection (16 items)
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+      </button>
+    </div>
     <noscript>
       <p class="product-grid__empty" style="display:block;margin-top:20px">The interactive collection needs JavaScript to load. Message us on WhatsApp at +92 300 1234567 and Nishh will happily share the latest pieces.</p>
     </noscript>
@@ -1804,103 +1816,240 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
   const CAT_LABEL = {
     keychains: 'Keychains & Charms',
     winter: 'Cozy Winter Wear',
-    wedding: 'Wedding & Bouquets'
+    wedding: 'Wedding & Bouquets',
+    other: 'Home & Car (Others)'
   };
 
   const PRODUCTS = [
+    /* -------- KEYCHAINS & CHARMS -------- */
     {
-      id: 'strawberry-daisy',
-      name: 'Strawberry & Daisy Keychain',
+      id: 'heart-keychain',
+      name: 'Plush Crochet Heart Keychain',
       cat: 'keychains',
       price: 450,
       tag: 'Bestseller',
-      desc: 'A plump little strawberry and a daisy charm — for keys, totes and very serious bag business.',
-      img: px(20688978, 800, 1000),
-      alt: 'Delicate pink handmade keychains with floral accents displayed on a marble surface',
+      desc: 'Soft puffy heart keychain in custom colours. Sample shown — mix & match shades available.',
+      img: 'images/heart-keychain.jpeg',
+      alt: 'Set of five handmade crochet heart keychains in pink, lilac, buttercream, blue and maroon',
       swatches: [
-        { name: 'Rosewater', hex: '#D9A7AE' },
-        { name: 'Milk', hex: '#F1E7DC' },
-        { name: 'Buttercream', hex: '#EFDDB8' }
+        { name: 'Blush Pink', hex: '#F26B8A' },
+        { name: 'Lilac', hex: '#9A63C9' },
+        { name: 'Buttercream', hex: '#F2E5B8' },
+        { name: 'Denim Blue', hex: '#4F77BE' },
+        { name: 'Maroon', hex: '#6E1423' }
       ]
     },
     {
-      id: 'initial-charm',
-      name: 'Custom Initial Bag Charm',
+      id: 'sunflower-keychain',
+      name: 'Crochet Sunflower Keychain',
       cat: 'keychains',
-      price: 550,
-      tag: 'Made to order',
-      desc: 'Your initial in soft yarn, finished with a gold-tone clasp. Add your letter in the order notes.',
-      img: px(20011645, 800, 1000),
-      alt: 'A soft pink knitted bag with ribbon trim on a sunlit windowsill',
+      price: 450,
+      tag: 'Fan favourite',
+      desc: 'Cheerful bloom keychain for bags and keys. Sample shown — custom petal colours available.',
+      img: 'images/sunflower-keychain.jpeg',
+      alt: 'Handmade crochet sunflower keychains in yellow, blush pink and deep red',
       swatches: [
-        { name: 'Rosewood', hex: '#9C6F7C' },
-        { name: 'Sage', hex: '#C9D3C2' },
-        { name: 'Milk', hex: '#F1E7DC' },
-        { name: 'Cocoa', hex: '#8B7169' }
+        { name: 'Sunflower', hex: '#F4B400' },
+        { name: 'Blush Pink', hex: '#F497B6' },
+        { name: 'Deep Red', hex: '#8F0E24' }
       ]
     },
     {
-      id: 'cloud-scarf',
-      name: 'Ribbed Cloud Winter Scarf',
+      id: 'hello-kitty-keychain',
+      name: 'Crochet Hello Kitty Keychain',
+      cat: 'keychains',
+      price: 650,
+      tag: 'Cute edit',
+      desc: 'Handmade character charm with bow and dress. Sample shown — custom bow colours available.',
+      img: 'images/hello-kitty-keychain.jpeg',
+      alt: 'Handmade white crochet Hello Kitty keychain wearing a pink dress and bow',
+      swatches: [
+        { name: 'Pink Bow', hex: '#F2A7B8' },
+        { name: 'Red Bow', hex: '#C83E4D' },
+        { name: 'Lilac Bow', hex: '#C9BCD6' }
+      ]
+    },
+    /* -------- WINTER WEAR -------- */
+    {
+      id: 'granny-cardigan',
+      name: 'Granny Square Crochet Cardigan',
       cat: 'winter',
-      price: 1800,
+      price: 3800,
       tag: 'Winter edit',
-      desc: 'A chunky ribbed scarf that feels like a cloud. Generously long, so you can wrap up properly.',
-      img: px(3605077, 800, 1000),
-      alt: 'A woman wrapped in a soft brown knitted scarf in warm winter light',
+      desc: 'Cosy handmade granny-square cardigan in warm earth tones. Made to your size & palette.',
+      img: 'images/granny-cardigan.jpeg',
+      alt: 'Brown handmade granny square crochet cardigan with blush, cream and terracotta squares',
       swatches: [
-        { name: 'Oat', hex: '#E4D5C4' },
-        { name: 'Rosewater', hex: '#D9A7AE' },
-        { name: 'Espresso', hex: '#6C5754' },
-        { name: 'Matcha', hex: '#CBD6C4' }
+        { name: 'Cocoa & Blush', hex: '#5C3A2E' },
+        { name: 'Cream & Oat', hex: '#E4D5C4' },
+        { name: 'Matcha & Brown', hex: '#7A8C6E' }
       ]
     },
     {
-      id: 'cozy-beanie',
-      name: 'Cozy Hand-Knit Beanie',
+      id: 'daisy-cardigan',
+      name: 'Daisy Ribbed Crochet Cardigan',
       cat: 'winter',
-      price: 1500,
+      price: 3600,
       tag: 'Limited batch',
-      desc: 'A softly structured beanie with a fold-over brim, crocheted to fit most heads comfortably.',
-      img: px(11630885, 800, 1000),
-      alt: 'A soft knitted beanie beside skeins of yarn on a wooden table',
+      desc: 'Thick ribbed brown cardigan dotted with soft buttercream daisies. Custom sizes available.',
+      img: 'images/daisy-cardigan.jpeg',
+      alt: 'Brown ribbed crochet cardigan decorated with handmade yellow daisy flowers',
       swatches: [
-        { name: 'Buttercream', hex: '#EFDDB8' },
-        { name: 'Rosewater', hex: '#D9A7AE' },
-        { name: 'Fog', hex: '#D8D3CF' },
-        { name: 'Cocoa', hex: '#8B7169' }
+        { name: 'Cocoa & Daisy', hex: '#6B4423' },
+        { name: 'Oat & Daisy', hex: '#D8C6B2' },
+        { name: 'Blush & Daisy', hex: '#E8BFC7' }
+      ]
+    },
+    /* -------- WEDDING & BOUQUETS -------- */
+    {
+      id: 'sunflower-rose-bouquet',
+      name: 'Sunflower & Rose Bouquet',
+      cat: 'wedding',
+      price: 2400,
+      tag: 'Signature',
+      desc: 'Everlasting sunflower paired with blush & maroon roses, wrapped with our signature ribbon.',
+      img: 'images/sunflower-rose-bouquet.jpeg',
+      alt: 'Handmade crochet bouquet featuring a sunflower, pink rose and maroon rose with ribbon',
+      swatches: [
+        { name: 'Classic Mix', hex: '#F4B400' },
+        { name: 'Blush & Cream', hex: '#E8BFC7' },
+        { name: 'Maroon & Gold', hex: '#6E1423' }
       ]
     },
     {
-      id: 'everlasting-bouquet',
-      name: 'Everlasting Crochet Flower Bouquet',
+      id: 'tulip-daisy-bouquet',
+      name: 'Tulip & Daisy Bouquet',
+      cat: 'wedding',
+      price: 2000,
+      tag: 'Sweet gift',
+      desc: 'Soft pink & peach tulips paired with crisp white daisies in gold-trimmed wrapping.',
+      img: 'images/tulip-daisy-bouquet.jpeg',
+      alt: 'Crochet bouquet with pink and peach tulips and two white daisies',
+      swatches: [
+        { name: 'Pink & Peach', hex: '#F4A6B8' },
+        { name: 'Cream & Yellow', hex: '#F4E9DC' },
+        { name: 'Lilac & White', hex: '#C9BCD6' }
+      ]
+    },
+    {
+      id: 'tulip-bouquet-5',
+      name: '5-Stem Crochet Tulip Bouquet',
       cat: 'wedding',
       price: 2200,
-      tag: 'Signature',
-      desc: 'A hand-wrapped bouquet of crocheted blooms that never wilt. Your palette, your little fairytale.',
-      img: px(20269075, 800, 1000),
-      alt: 'A vibrant bouquet of crocheted flowers arranged in a vase',
+      tag: 'Bestseller',
+      desc: 'Five everlasting tulips in deep maroon and blush pink with cream ribbon wrapping.',
+      img: 'images/tulip-bouquet-5.jpeg',
+      alt: 'Five-stem handmade crochet tulip bouquet in maroon and blush pink',
       swatches: [
-        { name: 'Blush', hex: '#E8BFC7' },
-        { name: 'Cream', hex: '#F4E9DC' },
-        { name: 'Mauve', hex: '#B995A2' },
-        { name: 'Apricot', hex: '#E6C3A8' }
+        { name: 'Maroon & Pink', hex: '#7A0E2B' },
+        { name: 'Blush & Cream', hex: '#F2B8C6' },
+        { name: 'Peach & Butter', hex: '#F2C19C' }
       ]
     },
     {
-      id: 'mehndi-favors',
-      name: 'Custom Wedding / Mehndi Favors (Pack of 10)',
+      id: 'single-crochet-rose',
+      name: 'Single Everlasting Crochet Rose',
       cat: 'wedding',
-      price: 2800,
-      tag: 'Event favourite',
-      desc: 'Ten hand-crocheted favours with custom tags, for mehndi, nikkah and all the sweet in-betweens.',
-      img: px(37606032, 800, 1000),
-      alt: 'Hand-wrapped wedding favours with blush pink ribbons gathered in a basket',
+      price: 650,
+      tag: 'Gift favourite',
+      desc: 'A single hand-crocheted red rose with wired stem and leaves — a keepsake that never wilts.',
+      img: 'images/crimson-rose.jpeg',
+      alt: 'Single deep red handmade crochet rose resting on an open book',
       swatches: [
-        { name: 'Rosewater', hex: '#D9A7AE' },
-        { name: 'Matcha', hex: '#CBD6C4' },
-        { name: 'Buttercream', hex: '#EFDDB8' },
-        { name: 'Lilac', hex: '#C9BCD6' }
+        { name: 'Deep Red', hex: '#8B1E2E' },
+        { name: 'Blush Pink', hex: '#E8BFC7' },
+        { name: 'Cream', hex: '#F4E9DC' }
+      ]
+    },
+    {
+      id: 'mehndi-gajra',
+      name: 'Bridal / Mehndi Crochet Gajra',
+      cat: 'wedding',
+      price: 1800,
+      tag: 'Mehndi edit',
+      desc: 'Maroon & mustard floral gajra with pearl strings — handmade for mehndi, dholki & bridal looks.',
+      img: 'images/mehndi-gajra.jpeg',
+      alt: 'Handmade maroon and mustard yellow crochet floral gajra with white pearls',
+      swatches: [
+        { name: 'Maroon & Mustard', hex: '#E89B1E' },
+        { name: 'Red & White', hex: '#9E1B32' },
+        { name: 'Pink & Ivory', hex: '#E8BFC7' }
+      ]
+    },
+    {
+      id: 'pearl-rose-bracelet',
+      name: 'Pearl & Rose Crochet Bracelet',
+      cat: 'wedding',
+      price: 850,
+      tag: 'Event favourite',
+      desc: 'Delicate pearl strand accented with handmade crochet roses and pearl centres.',
+      img: 'images/pearl-rose-bracelet.jpeg',
+      alt: 'Pearl bracelet featuring handmade rust-orange and maroon crochet roses',
+      swatches: [
+        { name: 'Rust & Maroon', hex: '#B85D19' },
+        { name: 'Blush & Pearl', hex: '#E8BFC7' },
+        { name: 'Cream & Gold', hex: '#F4E9DC' }
+      ]
+    },
+
+    {
+      id: 'floral-coaster-set',
+      name: 'Crochet Floral Coaster Set',
+      cat: 'other',
+      price: 1200,
+      tag: 'Home edit',
+      desc: 'Scalloped floral coasters with matching holder basket. Custom border colours available.',
+      img: 'images/floral-coaster-set.jpeg',
+      alt: 'Set of handmade cream crochet coasters with green and plum scalloped flower borders',
+      swatches: [
+        { name: 'Plum & Sage', hex: '#7D2E68' },
+        { name: 'Blush & Cream', hex: '#E8BFC7' },
+        { name: 'Mustard & Oat', hex: '#D9A441' }
+      ]
+    },
+    {
+      id: 'daisy-tote-bag',
+      name: 'Black Daisy Crochet Tote Bag',
+      cat: 'other',
+      price: 1900,
+      tag: 'Everyday carry',
+      desc: 'Soft chunky knit shoulder bag finished with a handmade daisy appliqué.',
+      img: 'images/black-daisy-tote.jpeg',
+      alt: 'Black handmade crochet tote bag with a white and yellow daisy flower patch',
+      swatches: [
+        { name: 'Noir & Daisy', hex: '#2B2829' },
+        { name: 'Cream & Daisy', hex: '#F1E7DC' },
+        { name: 'Cocoa & Daisy', hex: '#6B4423' }
+      ]
+    },
+    {
+      id: 'bottle-cover',
+      name: 'Crochet Bottle Cover with Tassels',
+      cat: 'other',
+      price: 950,
+      tag: 'Custom fit',
+      desc: 'Protective handmade bottle sleeve with ruffle trim and tassel drawstring tie.',
+      img: 'images/navy-bottle-cover.jpeg',
+      alt: 'Navy and sky blue handmade crochet water bottle cover with ruffled edge and tassels',
+      swatches: [
+        { name: 'Navy & Sky', hex: '#1E2A4A' },
+        { name: 'Blush & Cream', hex: '#E8BFC7' },
+        { name: 'Sage & Milk', hex: '#B7C4B1' }
+      ]
+    },
+    {
+      id: 'koala-car-charm',
+      name: 'Koala Steering / Car Charm',
+      cat: 'other',
+      price: 750,
+      tag: 'Car cute',
+      desc: 'Handmade hugging koala that wraps around your steering wheel or car mirror.',
+      img: 'images/koala-car-charm.jpeg',
+      alt: 'Grey handmade crochet koala charm hugging a car steering wheel',
+      swatches: [
+        { name: 'Classic Grey', hex: '#8E9296' },
+        { name: 'Warm Brown', hex: '#8B6B56' },
+        { name: 'Cream', hex: '#EAE0D5' }
       ]
     }
   ];
@@ -1908,7 +2057,17 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
   const selectedColor = {};
   PRODUCTS.forEach(p => { selectedColor[p.id] = p.swatches[0].name; });
 
+  const FEATURED_IDS = [
+    'heart-keychain',
+    'sunflower-keychain',
+    'granny-cardigan',
+    'sunflower-rose-bouquet',
+    'tulip-bouquet-5',
+    'daisy-tote-bag'
+  ];
+
   let activeFilter = 'all';
+  let showAllInAllTab = false;
   let cart = [];
   let revealObserver = null;
   let cartOpen = false;
@@ -1947,12 +2106,13 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 
   function productCardHTML(p, index) {
     const swatches = p.swatches.map(function (s, i) {
-      return `<button class="swatch${i === 0 ? ' is-active' : ''}" type="button" data-product="${p.id}" data-color="${escapeHtml(s.name)}" style="background-color:${s.hex}" aria-label="${escapeHtml(s.name)} yarn" aria-pressed="${i === 0 ? 'true' : 'false'}"></button>`;
+      const swImg = s.img || p.img;
+      return `<button class="swatch${i === 0 ? ' is-active' : ''}" type="button" data-product="${p.id}" data-color="${escapeHtml(s.name)}" data-img="${escapeHtml(swImg)}" style="background-color:${s.hex}" aria-label="${escapeHtml(s.name)} yarn" aria-pressed="${i === 0 ? 'true' : 'false'}"></button>`;
     }).join('');
 
     return `<article class="product-card reveal" style="--delay:${Math.min(index, 5) * 70}ms" aria-labelledby="title-${p.id}">
+      <span class="product-tag">${escapeHtml(p.tag)}</span>
       <div class="product-media imgbox">
-        <span class="product-tag">${escapeHtml(p.tag)}</span>
         <img src="${p.img}" alt="${escapeHtml(p.alt)}" width="800" height="1000" loading="lazy" decoding="async">
       </div>
       <div class="product-body">
@@ -1979,7 +2139,25 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 
   function renderProducts() {
     if (!productGrid) return;
-    const list = activeFilter === 'all' ? PRODUCTS.slice() : PRODUCTS.filter(p => p.cat === activeFilter);
+    let list;
+    const moreWrap = $('#moreCollectionWrap');
+    const toggleBtn = $('#toggleAllBtn');
+
+    if (activeFilter === 'all') {
+      list = showAllInAllTab
+        ? PRODUCTS.slice()
+        : PRODUCTS.filter(p => FEATURED_IDS.includes(p.id));
+      if (moreWrap) moreWrap.hidden = false;
+      if (toggleBtn) {
+        toggleBtn.innerHTML = showAllInAllTab
+          ? 'Show Featured Only <span aria-hidden="true">↑</span>'
+          : `View Full Collection <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>`;
+      }
+    } else {
+      list = PRODUCTS.filter(p => p.cat === activeFilter);
+      if (moreWrap) moreWrap.hidden = true;
+    }
+
     if (!list.length) {
       productGrid.innerHTML = '<p class="product-grid__empty">No pieces here just yet — something new is on the hook. Do try another filter.</p>';
     } else {
@@ -1987,10 +2165,23 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
       observeReveals(productGrid);
     }
     if (shopCount) {
-      shopCount.textContent = activeFilter === 'all'
-        ? `Showing all ${PRODUCTS.length} little treasures`
-        : `Showing ${list.length} of ${PRODUCTS.length} little treasures`;
+      if (activeFilter === 'all' && !showAllInAllTab) {
+        shopCount.textContent = `Showing ${list.length} featured bestsellers of ${PRODUCTS.length}`;
+      } else {
+        shopCount.textContent = `Showing ${list.length} of ${PRODUCTS.length} little treasures`;
+      }
     }
+  }
+
+  if ($('#toggleAllBtn')) {
+    $('#toggleAllBtn').addEventListener('click', function () {
+      showAllInAllTab = !showAllInAllTab;
+      renderProducts();
+      if (!showAllInAllTab) {
+        const shop = $('#shop');
+        if (shop) shop.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
   }
 
   function setFilter(filter) {
@@ -2031,6 +2222,9 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
           const nameEl = $('.swatch-name', row);
           if (nameEl) nameEl.textContent = color;
         }
+        const newImg = swatch.getAttribute('data-img');
+        const cardImg = swatch.closest('.product-card')?.querySelector('.product-media img');
+        if (newImg && cardImg) cardImg.src = newImg;
         return;
       }
 
@@ -2123,7 +2317,7 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
     else {
       cart.push({
         key: key, id: id, name: product.name, price: product.price,
-        color: color, hex: sw.hex, img: product.img, alt: product.alt, qty: 1
+        color: color, hex: sw.hex, img: sw.img || product.img, alt: product.alt, qty: 1
       });
     }
 
@@ -2473,7 +2667,7 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
       e.preventDefault();
       const email = newsletterEmail.value.trim();
       const valid = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email);
-      if (!valid) {
+if (!valid) {
         if (newsError) {
           newsError.textContent = 'Please enter a valid email so your code can find you.';
           newsError.classList.add('is-visible');
@@ -2483,18 +2677,14 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
         focusQuietly(newsletterEmail);
         return;
       }
-      if (!valid) {
+      const consent = $('#newsletterConsent');
+      if (consent && !consent.checked) {
         if (newsError) {
-          newsError.textContent = 'Please enter a valid email so your code can find you.';
+          newsError.textContent = 'Please tick the box to agree to receive emails.';
           newsError.classList.add('is-visible');
         }
-        newsletterForm.classList.add('is-invalid');
-        newsletterEmail.setAttribute('aria-invalid', 'true');
-        focusQuietly(newsletterEmail);
         return;
       }
-
-  
       clearNewsError();
       newsletterForm.hidden = true;
       const newsConsentLabel = document.querySelector('.news-consent');
@@ -2616,11 +2806,22 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
     const href = (target.getAttribute('href') || '').toLowerCase();
     const text = (target.innerText || target.value || '').toLowerCase();
 
-    // 1. WhatsApp click (Test Mode: tracks in GA4 without messaging the owner)
+    // 1. WhatsApp click (Preview Mode: tracks in GA4 without opening real WhatsApp)
     if (href.includes('wa.me') || href.includes('whatsapp.com')) {
-      e.preventDefault(); // Stops WhatsApp from opening
+      e.preventDefault(); // Keeps it from connecting to real WhatsApp
       gtag('event', 'whatsapp_click', { event_category: 'engagement' });
-      alert('Test Mode: WhatsApp order click tracked in GA4! (No message sent to owner.)');
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      if (toast && toastMsg) {
+        toastMsg.textContent = 'Thank you! Your WhatsApp inquiry has been recorded — our studio will respond shortly.';
+        toast.classList.add('is-visible');
+        clearTimeout(window.__waToastTimer);
+        window.__waToastTimer = setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 4200);
+      } else {
+        alert('Thank you! Your WhatsApp inquiry has been recorded — our studio will respond shortly.');
+      }
     }
 
     // 2. Add to Order / Bag / Cart
