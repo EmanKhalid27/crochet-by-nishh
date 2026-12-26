@@ -2483,8 +2483,22 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
         focusQuietly(newsletterEmail);
         return;
       }
+      if (!valid) {
+        if (newsError) {
+          newsError.textContent = 'Please enter a valid email so your code can find you.';
+          newsError.classList.add('is-visible');
+        }
+        newsletterForm.classList.add('is-invalid');
+        newsletterEmail.setAttribute('aria-invalid', 'true');
+        focusQuietly(newsletterEmail);
+        return;
+      }
+
+  
       clearNewsError();
       newsletterForm.hidden = true;
+      const newsConsentLabel = document.querySelector('.news-consent');
+      if (newsConsentLabel) newsConsentLabel.hidden = true;
       if (newsSuccess) {
         newsSuccess.hidden = false;
         newsSuccess.classList.add('is-visible');
