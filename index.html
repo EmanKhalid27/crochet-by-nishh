@@ -2795,7 +2795,8 @@ if (!valid) {
   onScroll();
 })();
 </script>
-<!-- GA4 Custom Key Events Tracking (Single Clean Block + Test Mode) -->
+
+<!-- GA4 Custom Key Events Tracking (Live WhatsApp Order Flow) -->
 <script>
   document.addEventListener('click', function (e) {
     if (typeof gtag !== 'function') return;
@@ -2806,22 +2807,9 @@ if (!valid) {
     const href = (target.getAttribute('href') || '').toLowerCase();
     const text = (target.innerText || target.value || '').toLowerCase();
 
-    // 1. WhatsApp click (Preview Mode: tracks in GA4 without opening real WhatsApp)
+    // 1. WhatsApp click (Live Mode: tracks in GA4 AND opens WhatsApp with pre-filled order message)
     if (href.includes('wa.me') || href.includes('whatsapp.com')) {
-      e.preventDefault(); // Keeps it from connecting to real WhatsApp
       gtag('event', 'whatsapp_click', { event_category: 'engagement' });
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toastMsg');
-      if (toast && toastMsg) {
-        toastMsg.textContent = 'Thank you! Your WhatsApp inquiry has been recorded — our studio will respond shortly.';
-        toast.classList.add('is-visible');
-        clearTimeout(window.__waToastTimer);
-        window.__waToastTimer = setTimeout(function () {
-          toast.classList.remove('is-visible');
-        }, 4200);
-      } else {
-        alert('Thank you! Your WhatsApp inquiry has been recorded — our studio will respond shortly.');
-      }
     }
 
     // 2. Add to Order / Bag / Cart
@@ -2836,8 +2824,8 @@ if (!valid) {
   });
 
   // Also catch native form submissions
-  document.addEventListener('submit', function () {
-    if (typeof gtag === 'function') {
+  document.addEventListener('submit', function (e) {
+    if (typeof gtag === 'function' && e.target && e.target.id === 'newsletterForm') {
       gtag('event', 'signup_submit', { event_category: 'lead' });
     }
   });
